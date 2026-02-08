@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NitroXhift Studio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+      <!-- * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0e1a, #141b2d);
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        .header {
+            background: rgba(10, 14, 26, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 5px 15px rgba(0, 247, 255, 0.2);
+            border-bottom: 1px solid #00f7ff;
+        }
+        
+        .head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            height: 60px; 
+            display: flex;
+            align-items: center;
+        }
+        .logo img {
+            height: 100px;
+            width: auto;
+            vertical-align: middle;
+       }
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 16px;
+            position: relative;
+        }
+        
+        nav a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #00f7ff;
+            transition: width 0.3s;
+        }
+        
+        nav a:hover {
+            color: #00f7ff;
+            text-shadow: 0 0 10px rgba(0, 247, 255, 0.7);
+        }
+        
+        nav a:hover:after {
+            width: 100%;
+        }
+
+        /* Hero Section with Background Image */
+        .hero {
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(rgba(8, 32, 101, 0.85)), url('control.PNG');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 40px;
+            animation: heroBg 15s infinite alternate;
+        }
+        
+        @keyframes heroBg {
+            0% { background-position: center top; }
+            100% { background-position: center bottom; }
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .tagline {
+            font-size: 18px;
+            color: /*#00f7ff*/#56eaef;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            display: inline-block;
+            background: rgba(10, 14, 26, 0.7);
+            padding: 8px 20px;
+            border-radius: 30px;
+            border: 1px solid rgba(0, 247, 255, 0.5);
+            /*text-shadow: 0 0 10px rgba(0, 247, 255, 0.7);*/
+        }
+        
+        .main-heading {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg,#56eaef);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            animation: glow 2s infinite alternate;
+        }
+        .second-heading {
+            font-size: 2.5rem;
+            font-weight: 750;
+            background: linear-gradient(90deg,#ffffff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            animation: glow 2s infinite alternate;
+        }
+        .description {
+            font-size: 18px;
+            color: #e2e8f0;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            background: rgba(10, 14, 26, 0.7);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 247, 255, 0.3);
+        }
+        
+        .cta-button {
+            background: linear-gradient(90deg, #ff3864, #ff5e00);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 56, 100, 0.5);
+            position: relative;
+            overflow: hidden;
+            
+        }
+        .cta-button a{
+            text-decoration: none;
+            color: white;
+        }
+        .cta-button:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.5s;
+            text-decoration: none;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 56, 100, 0.7), 0 0 20px rgba(255, 56, 100, 0.4);
+        }
+        
+        .cta-button:hover:before {
+            left: 100%;
+        }
+
+        /* Games Section */
+        .games-section {
+            padding: 60px 0;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            color: #fff;
+            position: relative;
+            padding-bottom: 15px;
+            text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff3864, #ff5e00);
+            border-radius: 2px;
+            box-shadow: 0 0 10px rgba(255, 56, 100, 0.7);
+        }
+        
+        /* Game Cards */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .game-card {
+            background: linear-gradient(145deg, #032172, #0e2d7d);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(0, 247, 255, 0.2);
+        }
+        
+        .game-card:hover {
+             transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4), 0 0 50px rgba(31, 164, 230, 0.5), 0 0 80px rgba(63, 148, 245, 0.2);
+        }
+        
+        /* Game Image Container */
+        .game-image {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .game-image:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #ff3864, #ff5e00);
+        }
+        
+        .game-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .game-card:hover .game-image img {
+            transform: scale(1.05);
+        }
+        
+        .game-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        .game-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #fff;
+            text-shadow: 0 0 5px rgba(255, 56, 100, 0.5);
+        }
+        
+        .game-desc {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+        
+        .game-price {
+            color: #00f7ff;
+            font-size: 22px;
+            font-weight: 700;
+            margin-top: auto;
+            text-shadow: 0 0 5px rgba(0, 247, 255, 0.5);
+        }
+        
+        /* Services Section */
+        .services-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #1a2238, #0a0e1a);
+            border-radius: 15px;
+            margin: 40px 0;
+            border: 1px solid rgba(0, 247, 255, 0.2);
+            box-shadow: 0 0 30px rgba(0, 247, 255, 0.1);
+        }
+        
+        .services-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #fff;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 15px;
+            text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+        }
+        
+        .services-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff3864, #ff5e00);
+            border-radius: 2px;
+            box-shadow: 0 0 10px rgba(255, 56, 100, 0.7);
+        }
+        
+        .services-description {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 18px;
+            max-width: 800px;
+            margin: 0 auto 50px;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background: (#032172, #0e2d7d);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(0, 247, 255, 0.2);
+        }
+        
+        .service-card:hover {
+             transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4), 0 0 50px rgba(31, 164, 230, 0.5), 0 0 80px rgba(63, 148, 245, 0.2);
+        }
+        
+        .service-icon {
+            font-size: 40px;
+            color: #ff3864;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 56, 100, 0.5);
+        }
+        
+        .service-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #fff;
+            text-shadow: 0 0 5px rgba(255, 56, 100, 0.5);
+        }
+        
+        .service-desc {
+            color: #94a3b8;
+            font-size: 16px;
+        }
+        
+        /* Projects Section */
+        .projects-section {
+            padding: 60px 0;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .project-card {
+            background: linear-gradient(145deg, #032172, #0e2d7d);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 247, 255, 0.2);
+        }
+        
+        .project-card:hover {
+             transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4), 0 0 50px rgba(31, 164, 230, 0.5), 0 0 80px rgba(63, 148, 245, 0.2);
+        }
+        
+        .app {
+            text-align: center;
+            font-size: 20px;
+            color: #fff;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 15px;
+            text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+            
+        }
+
+        .app:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff3864, #ff5e00);
+            border-radius: 2px;
+            box-shadow: 0 0 10px rgba(255, 56, 100, 0.7);
+        }
+
+        /* Project Image Container */
+        .project-image {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .project-image:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #ff3864, #ff5e00);
+        }
+        
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .project-card:hover .project-image img {
+            transform: scale(1.05);
+        }
+        
+        .project-info {
+            padding: 20px;
+        }
+        
+        .project-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #fff;
+            text-shadow: 0 0 5px rgba(255, 56, 100, 0.5);
+        }
+        
+        .project-desc {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+        
+        /* Studio Info */
+        .studio-info {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 18px;
+            color: #94a3b8;
+            padding: 40px 0;
+            line-height: 1.8;
+            background: #031543;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 247, 255, 0.2);
+        }
+         .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .courses-section {
+            background: linear-gradient(135deg, #1a2238, #0a0e1a);
+            border-radius: 15px;
+            padding: 40px;
+            margin: 40px 0;
+            border: 1px solid rgba(0, 247, 255, 0.2);
+            box-shadow: 0 0 30px rgba(0, 247, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .courses-title {
+            font-size: 2.5rem;
+            color: #fff;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 15px;
+            text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+        }
+
+        .courses-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff3864, #ff5e00);
+            border-radius: 2px;
+            box-shadow: 0 0 10px rgba(255, 56, 100, 0.7);
+        }
+
+        .courses-description {
+            color: #94a3b8;
+            font-size: 18px;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+
+        .courses-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            margin: 30px 0;
+        }
+
+        .courses-text {
+            flex: 1;
+            min-width: 300px;
+            text-align: left;
+            padding: 20px;
+        }
+
+        .courses-text h3 {
+            color: #00f7ff;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 5px rgba(0, 247, 255, 0.5);
+        }
+
+        .courses-list {
+            list-style-type: none;
+            margin: 20px 0;
+        }
+
+        .courses-list li {
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+            font-size: 18px;
+        }
+
+        .courses-list li:before {
+            content: '✓';
+            color: #ff3864;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            text-shadow: 0 0 5px rgba(255, 56, 100, 0.5);
+        }
+
+        .courses-image {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .courses-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .courses-image img:hover {
+            transform: scale(1.03);
+        }
+
+        .course-button {
+            margin-top: 30px;
+        }
+
+        .course-button a {
+            background: linear-gradient(90deg, #ff3864, #ff5e00);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 56, 100, 0.5);
+            display: inline-block;
+        }
+    
+        .course-button a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 56, 100, 0.7), 0 0 20px rgba(255, 56, 100, 0.4);
+        }
+
+        /* Newsletter */
+        .newsletter {
+            padding: 60px 0;
+            background: linear-gradient(135deg, #1a2238, #0a0e1a);
+            text-align: center;
+            border-radius: 15px;
+            margin: 40px 0;
+            border: 1px solid rgba(0, 247, 255, 0.2);
+            box-shadow: 0 0 30px rgba(0, 247, 255, 0.1);
+        }
+        
+        .newsletter h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+        }
+        
+        .newsletter p {
+            color: #94a3b8;
+            margin-bottom: 30px;
+            font-size: 18px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .newsletter-form input {
+            padding: 16px 25px;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 50px;
+            border: 2px solid #00f7ff;
+            background: rgba(10, 14, 26, 0.7);
+            color: #fff;
+            font-size: 16px;
+            box-shadow: 0 0 10px rgba(0, 247, 255, 0.3);
+        }
+        
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: #ff3864;
+            box-shadow: 0 0 15px rgba(255, 56, 100, 0.5);
+        }
+        
+        .newsletter-form input::placeholder {
+            color: #94a3b8;
+        }
+        
+        .newsletter-form button {
+            background: linear-gradient(90deg, #ff3864, #ff5e00);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 56, 100, 0.5);
+        }
+        
+        .newsletter-form button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 56, 100, 0.7), 0 0 20px rgba(255, 56, 100, 0.4);
+        }
+
+        .footer {
+            background: rgba(10, 14, 26, 0.95);
+            color: #94a3b8;
+            padding: 60px 0 30px;
+            margin-top: 60px;
+            border-top: 1px solid #00f7ff;
+            box-shadow: 0 -5px 15px rgba(0, 247, 255, 0.1);
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-brand h3 {
+            color: #00f7ff;
+            font-size: 28px;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(255, 56, 100, 0.5);
+        }
+        
+        .footer-brand p {
+            line-height: 1.6;
+        }
+        
+        .footer-links h4, 
+        .footer-contact h4 {
+            color: #00f7ff;
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            text-shadow: 0 0 5px rgba(0, 247, 255, 0.5);
+        }
+        
+        .footer-links h4:after, 
+        .footer-contact h4:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, #ff3864, #ff5e00);
+            border-radius: 2px;
+            box-shadow: 0 0 5px rgba(255, 56, 100, 0.7);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a i {
+            width: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        /* Specific icon colors for Quick Links */
+        .footer-links .fa-home {
+            color: #00f7ff;
+            text-shadow: 0 0 5px rgba(0, 247, 255, 0.5);
+        }
+        
+        .footer-links .fa-gamepad {
+            color: #ff3864;
+            text-shadow: 0 0 5px rgba(255, 56, 100, 0.5);
+        }
+        
+        .footer-links .fa-book-open {
+            color: #fbbf24;
+            text-shadow: 0 0 5px rgba(251, 191, 36, 0.5);
+        }
+        
+        .footer-links .fa-info-circle {
+            color: #ff3864;
+            text-shadow: 0 0 5px rgba(139, 92, 246, 0.5);
+        }
+        
+        .footer-links .fa-envelope-open-text {
+            color: #10b981;
+            text-shadow: 0 0 5px rgba(16, 185, 129, 0.5);
+        }
+        
+        .footer-links a:hover {
+            color: #00f7ff;
+            text-shadow: 0 0 5px rgba(0, 247, 255, 0.5);
+            transform: translateX(5px);
+        }
+        
+        .footer-links a:hover i {
+            transform: scale(1.2) rotate(5deg);
+            filter: brightness(1.3);
+        }
+        
+        .footer-contact p {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-contact i {
+            width: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        /* Specific icon colors for contact section */
+        .footer-contact .fa-envelope {
+            color: #ff3864;
+            text-shadow: 0 0 5px rgba(255, 56, 100, 0.5);
+        }
+        
+        .footer-contact .fa-phone {
+            color: #1db64b;
+            text-shadow: 0 0 5px rgba(7, 171, 78, 0.5);
+        }
+        
+        .footer-contact .fa-facebook {
+            color: #1877f2;
+            text-shadow: 0 0 5px rgba(24, 119, 242, 0.5);
+        }
+        
+        .footer-contact .fa-instagram {
+            color: #e4405f;
+            text-shadow: 0 0 5px rgba(228, 64, 95, 0.5);
+        }
+        
+        .footer-contact .fa-map-marker-alt {
+            color: #ff3864;
+            text-shadow: 0 0 5px rgba(255, 94, 0, 0.5);
+        }
+        
+        .footer-contact a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-weight: 400;
+            transition: all 0.3s ease;
+        }
+
+        .footer-contact a:hover {
+            color: #00f7ff;
+            text-shadow: 0 0 5px rgba(0, 247, 255, 0.3);
+        }
+        
+        .footer-contact p:hover i {
+            transform: scale(1.2);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(0, 247, 255, 0.3);
+            font-size: 16px;
+            color: #64748b;
+        }
+    
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .head {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .main-heading {
+                font-size: 2.5rem;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .section-title:after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .games-grid,
+            .services-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            .courses-content {
+                flex-direction: column;
+            }
+            
+            .courses-text {
+                text-align: center;
+            }
+            
+            .courses-list li {
+                text-align: left;
+            }
+            .newsletter-form {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero {
+                padding: 80px 0;
+                background-attachment: scroll;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <header class="header">
+    <div class="container head">
+        <div class="logo">
+            <img src="logo.png" alt="NitroXhift Studios Logo">
+        </div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#games">Games</a>
+             <a href="#courses">Courses</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="policy.html">Privacy Policy</a>
+        </nav>
+    </div>
+</header>
+
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <p class="tagline">Where Technology Meets Creativity</p>
+             <h1 class="main-heading">Welcome To NitroXhift Studios</h1>
+             <h1 class="second-heading">Where Games are Built, Websites Come Alive and Students Learn Coding Online</h1>
+            <p class="description">NitroXhift Studios is a creative digital hub where innovation meets craftsmanship. We build engaging games, develop dynamic websites, and empower students through accessible, high-quality online coding education. Everything we create is designed to inspire, perform, and elevate your digital experience.</p>
+            <button class="cta-button"><a href="#details">Learn More</a></button>
+        </div>
+    </section>
+
+    <section class="games-section container" id="games">
+        <div class="section-header">
+            <h2 class="section-title">Trending Games</h2>
+        </div>
+
+       <div class="games-grid">
+    <div class="game-card">
+        <div class="game-image">
+            <img src="trending1.jpeg" alt="Cyber Revolution">
+        </div>
+        <div class="game-info">
+            <h3 class="game-title"><i class="fas fa-fire" style="color: #ff3864; margin-right: 8px;"></i>10M Downloads</h3>
+        </div>
+    </div>
+    
+    <div class="game-card">
+        <div class="game-image">
+            <img src="game2.jpeg" alt="Dragon's Legacy">
+        </div>
+        <div class="game-info">
+            <h3 class="game-title"><i class="fas fa-fire" style="color: #ff3864; margin-right: 8px;"></i>5B Downloads</h3>
+        </div>
+    </div>
+    
+    <div class="game-card">
+        <div class="game-image">
+            <img src="game3.jpeg" alt="Neon Velocity">
+        </div>
+        <div class="game-info">
+            <h3 class="game-title"><i class="fas fa-fire" style="color: #ff3864; margin-right: 8px;"></i>5M Downloads</h3>
+        </div>
+    </div>
+</div>
+        <div class="studio-info">
+            <p>NitroXhit Studios creates immersive games and offers digital services including Android and iOS development, web design, digital marketing, and 3D modeling—bringing creativity and technology together.</p>
+        </div>
+    </section>
+
+   
+    <section class="services-section container">
+        <h2 class="services-title" id="details">Our Services</h2>
+        <p class="services-description">  NitroXhift Studios offers a full spectrum of game development services, tailored to bring your vision to life.</p>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">📱</div>
+                <h3 class="service-title">Android Game Development</h3>
+                <p class="service-desc">Engaging visually rich games tailored for Android devices.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">💻</div>
+                <h3 class="service-title">IOS Game Development</h3>
+                <p class="service-desc">High performance and immersive games for IPhone and IPad.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">🎮</div>
+                <h3 class="service-title">Web Development</h3>
+                <p class="service-desc">Interactive websites and console experiences for diverse audiences.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">🎨</div>
+                <h3 class="service-title">Graphic Designing</h3>
+                <p class="service-desc">Creating virtual and augmented reality experiences that redefine user interaction.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">👓</div>
+                <h3 class="service-title">Digital Marketing</h3>
+                <p class="service-desc">Smart strategies driving impactful digital growth.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">🖌️</div>
+                <h3 class="service-title">3D Modeling</h3>
+                <p class="service-desc">Premium 3D assets, characters, and animations for games and media.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="projects-section container">
+        <div class="section-header">
+            <h2 class="section-title">Our Recent Projects</h2>
+        </div>
+        <div class="app"><h2>IOS</h2></div>
+        
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-image">
+                    <a href="https://apps.apple.com/us/app/epic-superhero-injustice-brawl/id6742233209"><img src="game1.jpeg"Project 1></a>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">Epic Superhero injustice brawl</h3>
+                    <p class="project-desc">Engage in fast-paced superhero battles with stunning visuals, smooth mechanics, and immersive storylines. Perfect for competitive players and casual gamers alike.</p>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <div class="project-image">
+                    <a href="https://apps.apple.com/us/app/super-hero-justice-war-league/id1644682510"><img src="game2.jpeg" alt="Project 2"></a>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">super hero justice</h3>
+                    <p class="project-desc">Dive into strategic team battles where each hero has unique abilities. Experience rich storytelling and dynamic combat scenarios.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <div class="project-image">
+                   <a href="https://apps.apple.com/us/app/medieval-shadow-archer-fight/id6446114111"> <img src="game3.jpeg" alt="Project 3"></a>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">Medieval Shadow Archer Fight</h3>
+                    <p class="project-desc">Step into the shoes of a skilled archer in medieval battles. Master precision, strategy, and stealth to defeat challenging enemies.</p>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <div class="project-image">
+                    <a href="https://apps.apple.com/pk/app/monster-truck-games-race-arena/id6443672114"><img src="game4.jpeg" alt="Project 4"></a>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">Monster Truck Games Race Arena</h3>
+                    <p class="project-desc">Experience adrenaline-pumping stunts in a variety of monster trucks. Compete in challenging arenas with realistic physics and thrilling gameplay.</p>
+                </div>
+            </div>
+        </div>
+        <br>
+         <div class="app"><h2>Android</h2></div>
+        
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-image">
+                    <a href="https://play.google.com/store/apps/details?id=com.cp.monstertruckgames3dstunt&hl=en"><img src="game5.jpeg"Project 1></a>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">Shark Wheels Monster Truck</h3>
+                    <p class="project-desc">Master high-speed stunts and extreme challenges with fully-controlled monster trucks in realistic, action-packed environments.</p>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <div class="project-image">
+                    <a href="https://play.google.com/store/apps/details?id=com.cp.superherojusticewarlegends&hl=en&pli=1"><img src="game6.jpeg" alt="Project 2"></a>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">Super hero justice war league</h3>
+                    <p class="project-desc">Lead your hero team to victory in epic battles. Each mission combines strategy, action, and immersive storytelling.</p>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <div class="project-image">
+                   <a href="https://play.google.com/store/apps/details?id=com.cp.superherojusticewarlegends&hl=en"><img src="game7.jpeg" alt="Project 3"></a>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">Spider rope hero web man games</h3>
+                    <p class="project-desc">Swing through cityscapes and complete daring missions. Experience a superhero adventure with fluid mechanics and stunning visuals.</p>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <div class="project-image">
+                   <a href="https://play.google.com/store/apps/details?id=com.cp.ninjawarriorsamuraishadow&hl=en"><img src="game8.jpeg" alt="Project 4"></a>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">Ninja Shadow Fighting Games 3D</h3>
+                    <p class="project-desc">Become a shadow ninja in this action-packed 3D combat game. Execute combos, explore dynamic arenas, and defeat formidable opponents.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="container" id="courses">
+        <section class="courses-section">
+            <h2 class="courses-title">Our Learning Programs</h2>
+            <p class="courses-description"> Empowering aspiring developers and designers with the skills and knowledge to excel in game development.</p>
+            
+            <div class="courses-content">
+                <div class="courses-text">
+                    <h3>What We Offer</h3>
+                    <p>mbark on your coding development journey with solid foundations in web, game, and software skills.</p>
+                    
+                    <ul class="courses-list">
+                        <li>Scratch Coding</li>
+                        <li>Python Game Development</li>
+                        <li>Web Development</li>
+                        <li>Graphic Designing</li>
+                    </ul>
+                    
+                    <p>Advance under expert mentorship, mastering practical knowledge to remain competitive and succeed in today’s evolving market.</p>
+                </div>
+                
+                <div class="courses-image">
+                    <img src="demo.jpeg" alt="Student learning game development">
+                </div>
+            </div>
+            
+            <div class="course-button">
+                <a href="courses.html">Explore All Courses</a>
+            </div>
+        </section>
+
+    <section class="newsletter container">
+        <h2>Stay Updated</h2>
+        <p>Stay informed with the latest updates on our courses and games, ensuring you’re always ahead in learning and play.</p>
+        <form class="newsletter-form">
+            <input type="email" placeholder="Enter your email" required>
+            <button type="submit">Subscribe</button>
+        </form>
+    </section>
+
+  <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <h3>NitroXhift Studios</h3>
+                <p>Create Games. Build Technology.
+                 Empowering Young Minds for the Digital Future.</p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#games"><i class="fas fa-gamepad"></i> Games</a></li>
+                    <li><a href="#courses"><i class="fas fa-book-open"></i> Courses</a></li>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> About Us</a></li>
+                    <li><a href="contact.html"><i class="fas fa-envelope-open-text"></i> Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p><i class="fas fa-envelope"></i> <a href="mailto:Nitroxiftstudios@gmail.com">Nitroxiftstudios@gmail.com</a></p>
+                <p>
+                <i class="fab fa-whatsapp"></i>
+                    <a href="https://wa.me/923351401221" target="_blank" rel="noopener">
+                        Chat with us
+                    </a>
+                </p>
+                <p>
+                    <i class="fab fa-facebook"></i>
+                    <a href="https://www.facebook.com/share/1Gcd1eeYkw/?mibextid=wwXIfr" target="_blank" rel="noopener">
+                        nitroxiftstudios
+                    </a>
+                </p>
+                <p>
+                    <i class="fab fa-instagram"></i>
+                    <a href="https://www.instagram.com/nitroxhift?igsh=dGZhNDI5aTNmbzVz&utm_source=qr" target="_blank" rel="noopener">
+                        nitroxiftstudios
+                    </a>
+                </p>
+                <p><i class="fas fa-map-marker-alt"></i> Islamabad, Pakistan</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom container">
+            <p>&copy; 2022 NitroXhift Studios. All rights reserved.</p>
+        </div>
+    </footer>
+    </body>
+    </html>

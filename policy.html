@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - NitroXhift Studios</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0e1a, #141b2d);
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        .header {
+            background: rgba(10, 14, 26, 0.95);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 5px 15px rgba(0, 247, 255, 0.2);
+            border-bottom: 1px solid #00f7ff;
+        }
+        
+        .head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            height: 60px; 
+            display: flex;
+            align-items: center;
+        }
+        .logo img {
+            height: 100px;
+            width: auto;
+            vertical-align: middle;
+       }
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 16px;
+            position: relative;
+        }
+        
+        nav a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #00f7ff;
+            transition: width 0.3s;
+        }
+        
+        nav a:hover {
+            color: #00f7ff;
+            text-shadow: 0 0 10px rgba(0, 247, 255, 0.7);
+        }
+        
+        nav a:hover:after {
+            width: 100%;
+        }
+
+        /* Policy Content */
+        .policy-container {
+            padding: 80px 0;
+        }
+        
+        .policy-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .policy-title {
+            font-size: 2.8rem;
+            color: #fff;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+        }
+        
+        .policy-date {
+            color: #00f7ff;
+            font-size: 18px;
+            background: rgba(10, 14, 26, 0.7);
+            padding: 8px 20px;
+            border-radius: 30px;
+            display: inline-block;
+            border: 1px solid rgba(0, 247, 255, 0.5);
+        }
+        
+        .policy-content {
+            background: linear-gradient(145deg, #032172, #0e2d7d);
+            border-radius: 15px;
+            padding: 50px;
+            border: 1px solid rgba(0, 247, 255, 0.2);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .policy-section {
+            margin-bottom: 40px;
+        }
+        
+        .policy-section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            color: #fff;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #00f7ff;
+            text-shadow: 0 0 5px rgba(0, 247, 255, 0.5);
+        }
+        
+        .policy-text {
+            color: #e2e8f0;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+        
+        .policy-list {
+            list-style-position: inside;
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .policy-list li {
+            margin-bottom: 10px;
+            color: #94a3b8;
+        }
+        
+        .policy-list strong {
+            color: #00f7ff;
+        }
+        
+        .back-button {
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .back-button a {
+            background: linear-gradient(90deg, #ff3864, #ff5e00);
+            color: white;
+            text-decoration: none;
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 56, 100, 0.5);
+            display: inline-block;
+        }
+        
+        .back-button a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 56, 100, 0.7), 0 0 20px rgba(255, 56, 100, 0.4);
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(10, 14, 26, 0.95);
+            color: #94a3b8;
+            padding: 60px 0 30px;
+            margin-top: 60px;
+            border-top: 1px solid #00f7ff;
+            box-shadow: 0 -5px 15px rgba(0, 247, 255, 0.1);
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-brand h3 {
+            color: #00f7ff;
+            font-size: 28px;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(255, 56, 100, 0.5);
+        }
+        
+        .footer-brand p {
+            line-height: 1.6;
+        }
+        
+        .footer-links h4, 
+        .footer-contact h4 {
+            color: #00f7ff;
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            text-shadow: 0 0 5px rgba(0, 247, 255, 0.5);
+        }
+        
+        .footer-links h4:after, 
+        .footer-contact h4:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, #ff3864, #ff5e00);
+            border-radius: 2px;
+            box-shadow: 0 0 5px rgba(255, 56, 100, 0.7);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a i {
+            width: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        /* Specific icon colors for Quick Links */
+        .footer-links .fa-home {
+            color: #00f7ff;
+            text-shadow: 0 0 5px rgba(0, 247, 255, 0.5);
+        }
+        
+        .footer-links .fa-gamepad {
+            color: #ff3864;
+            text-shadow: 0 0 5px rgba(255, 56, 100, 0.5);
+        }
+        
+        .footer-links .fa-book-open {
+            color: #fbbf24;
+            text-shadow: 0 0 5px rgba(251, 191, 36, 0.5);
+        }
+        
+        .footer-links .fa-info-circle {
+            color: #ff3864;
+            text-shadow: 0 0 5px rgba(139, 92, 246, 0.5);
+        }
+        
+        .footer-links .fa-envelope-open-text {
+            color: #10b981;
+            text-shadow: 0 0 5px rgba(16, 185, 129, 0.5);
+        }
+        
+        .footer-links a:hover {
+            color: #00f7ff;
+            text-shadow: 0 0 5px rgba(0, 247, 255, 0.5);
+            transform: translateX(5px);
+        }
+        
+        .footer-links a:hover i {
+            transform: scale(1.2) rotate(5deg);
+            filter: brightness(1.3);
+        }
+        
+        .footer-contact p {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-contact i {
+            width: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        /* Specific icon colors for contact section */
+        .footer-contact .fa-envelope {
+            color: #ff3864;
+            text-shadow: 0 0 5px rgba(255, 56, 100, 0.5);
+        }
+        
+        .footer-contact .fa-phone {
+            color: #00f7ff;
+            text-shadow: 0 0 5px rgba(0, 247, 255, 0.5);
+        }
+        
+        .footer-contact .fa-facebook {
+            color: #1877f2;
+            text-shadow: 0 0 5px rgba(24, 119, 242, 0.5);
+        }
+        
+        .footer-contact .fa-instagram {
+            color: #e4405f;
+            text-shadow: 0 0 5px rgba(228, 64, 95, 0.5);
+        }
+        
+        .footer-contact .fa-map-marker-alt {
+            color: #ff3864;
+            text-shadow: 0 0 5px rgba(255, 94, 0, 0.5);
+        }
+        
+        .footer-contact a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-weight: 400;
+            transition: all 0.3s ease;
+        }
+
+        .footer-contact a:hover {
+            color: #00f7ff;
+            text-shadow: 0 0 5px rgba(0, 247, 255, 0.3);
+        }
+        
+        .footer-contact p:hover i {
+            transform: scale(1.2);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(0, 247, 255, 0.3);
+            font-size: 16px;
+            color: #64748b;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .head {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .policy-title {
+                font-size: 2.2rem;
+            }
+            
+            .policy-content {
+                padding: 30px 20px;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container head">
+            <div class="logo">
+                <img src="logo.png" alt="NitroXhift Studios Logo">
+            </div>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="index.html#games">Games</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="policy.html">Privacy Policy</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="policy-container container">
+        <div class="policy-header">
+            <h1 class="policy-title">Privacy Policy</h1>
+            <div class="policy-date">Effective date: January 29, 2025</div>
+        </div>
+        
+        <div class="policy-content">
+            <div class="policy-section">
+                <p class="policy-text">NitroXhift Studios ("us", "we", or "our") operates the mobile application (the "Service").</p>
+                <p class="policy-text">This page informs you of our policies regarding the collection, use, and disclosure of personal data when you use our Service and the choices you have associated with that data.</p>
+                <p class="policy-text">We use your data to provide and improve the Service. By using the Service, you agree to the collection and use of information in accordance with this policy.</p>
+            </div>
+            
+            <div class="policy-section">
+                <h2 class="section-title">Information Collection And Use</h2>
+                <p class="policy-text">We collect several different types of information for various purposes to provide and improve our Service to you.</p>
+                
+                <h3 class="section-title">Types of Data Collected</h3>
+                <h4 class="section-title">Personal Data</h4>
+                <p class="policy-text">While using our Service, we may ask you to provide us with certain personally identifiable information that can be used to contact or identify you ("Personal Data"). Personally identifiable information may include, but is not limited to:</p>
+                <ul class="policy-list">
+                    <li>Cookies and Usage Data</li>
+                </ul>
+                
+                <h4 class="section-title">Usage Data</h4>
+                <p class="policy-text">When you access the Service by or through a mobile device, we may collect certain information automatically, including, but not limited to, the type of mobile device you use, your mobile device unique ID, the IP address of your mobile device, your mobile operating system, the type of mobile Internet browser you use, unique device identifiers and other diagnostic data ("Usage Data").</p>
+                
+                <h4 class="section-title">Tracking & Cookies Data</h4>
+                <p class="policy-text">We use cookies and similar tracking technologies to track the activity on our Service and hold certain information.</p>
+                <p class="policy-text">Cookies are files with small amount of data which may include an anonymous unique identifier. Cookies are sent to your browser from a website and stored on your device. Tracking technologies also used are beacons, tags, and scripts to collect and track information and to improve and analyze our Service.</p>
+                <p class="policy-text">You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent. However, if you do not accept cookies, you may not be able to use some portions of our Service.</p>
+                <p class="policy-text">Examples of Cookies we use:</p>
+                <ul class="policy-list">
+                    <li><strong>Session Cookies.</strong> We use Session Cookies to operate our Service.</li>
+                    <li><strong>Preference Cookies.</strong> We use Preference Cookies to remember your preferences and various settings.</li>
+                    <li><strong>Security Cookies.</strong> We use Security Cookies for security purposes.</li>
+                </ul>
+            </div>
+            
+            <div class="policy-section">
+                <h2 class="section-title">Use of Data</h2>
+                <p class="policy-text">NitroXhift Studios uses the collected data for various purposes:</p>
+                <ul class="policy-list">
+                    <li>To provide and maintain the Service</li>
+                    <li>To notify you about changes to our Service</li>
+                    <li>To allow you to participate in interactive features of our Service when you choose to do so</li>
+                    <li>To provide customer care and support</li>
+                    <li>To provide analysis or valuable information so that we can improve the Service</li>
+                    <li>To monitor the usage of the Service</li>
+                    <li>To detect, prevent and address technical issues</li>
+                </ul>
+            </div>
+            
+            <div class="policy-section">
+                <h2 class="section-title">Transfer Of Data</h2>
+                <p class="policy-text">Your information, including Personal Data, may be transferred to — and maintained on — computers located outside of your state, province, country or other governmental jurisdiction where the data protection laws may differ than those from your jurisdiction.</p>
+                <p class="policy-text">If you are located outside America and choose to provide information to us, please note that we transfer the data, including Personal Data, to America and process it there.</p>
+                <p class="policy-text">Your consent to this Privacy Policy followed by your submission of such information represents your agreement to that transfer.</p>
+                <p class="policy-text">NitroXhift Studios will take all steps reasonably necessary to ensure that your data is treated securely and in accordance with this Privacy Policy and no transfer of your Personal Data will take place to an organization or a country unless there are adequate controls in place including the security of your data and other personal information.</p>
+            </div>
+            
+            <div class="policy-section">
+                <h2 class="section-title">Disclosure Of Data</h2>
+                <h3 class="section-title">Legal Requirements</h3>
+                <p class="policy-text">NitroXhift Studios may disclose your Personal Data in the good faith belief that such action is necessary to:</p>
+                <ul class="policy-list">
+                    <li>To comply with a legal obligation</li>
+                    <li>To protect and defend the rights or property of NitroXhift Studios</li>
+                    <li>To prevent or investigate possible wrongdoing in connection with the Service</li>
+                    <li>To protect the personal safety of users of the Service or the public</li>
+                    <li>To protect against legal liability</li>
+                </ul>
+            </div>
+            
+            <div class="policy-section">
+                <h2 class="section-title">Security Of Data</h2>
+                <p class="policy-text">The security of your data is important to us, but remember that no method of transmission over the Internet, or method of electronic storage is 100% secure. While we strive to use commercially acceptable means to protect your Personal Data, we cannot guarantee its absolute security.</p>
+            </div>
+            
+            <div class="policy-section">
+                <h2 class="section-title">Service Providers</h2>
+                <p class="policy-text">We may employ third party companies and individuals to facilitate our Service ("Service Providers"), to provide the Service on our behalf, to perform Service-related services or to assist us in analyzing how our Service is used.</p>
+                <p class="policy-text">These third parties have access to your Personal Data only to perform these tasks on our behalf and are obligated not to disclose or use it for any other purpose.</p>
+            </div>
+            
+            <div class="policy-section">
+                <h2 class="section-title">Links To Other Sites</h2>
+                <p class="policy-text">Our Service may contain links to other sites that are not operated by us. If you click on a third party link, you will be directed to that third party's site. We strongly advise you to review the Privacy Policy of every site you visit.</p>
+                <p class="policy-text">We have no control over and assume no responsibility for the content, privacy policies or practices of any third party sites or services.</p>
+            </div>
+            
+            <div class="policy-section">
+                <h2 class="section-title">Children's Privacy</h2>
+                <p class="policy-text">Our Service does not address anyone under the age of 18 ("Children").</p>
+                <p class="policy-text">We do not knowingly collect personally identifiable information from anyone under the age of 18. If you are a parent or guardian and you are aware that your Children has provided us with Personal Data, please contact us. If we become aware that we have collected Personal Data from children without verification of parental consent, we take steps to remove that information from our servers.</p>
+            </div>
+            
+            <div class="policy-section">
+                <h2 class="section-title">Changes To This Privacy Policy</h2>
+                <p class="policy-text">We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page.</p>
+                <p class="policy-text">We will let you know via email and/or a prominent notice on our Service, prior to the change becoming effective and update the "effective date" at the top of this Privacy Policy.</p>
+                <p class="policy-text">You are advised to review this Privacy Policy periodically for any changes. Changes to this Privacy Policy are effective when they are posted on this page.</p>
+            </div>
+            
+            <div class="policy-section">
+                <h2 class="section-title">Contact Us</h2>
+                <p class="policy-text">If you have any questions about this Privacy Policy, please contact us:</p>
+                <ul class="policy-list">
+                    <li>By email: <a href="mailto:nitroxhiftstudios@gmail.com" style="color: #00f7ff;">nitroxhiftstudios@gmail.com</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="back-button">
+            <a href="index.html">Back to Home</a>
+        </div>
+    </div>
+
+     <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <h3>NitroXhift Studios</h3>
+                <p>Create Games. Build Technology.
+                 Empowering Young Minds for the Digital Future.</p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#games"><i class="fas fa-gamepad"></i> Games</a></li>
+                    <li><a href="#courses"><i class="fas fa-book-open"></i> Courses</a></li>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> About Us</a></li>
+                    <li><a href="contact.html"><i class="fas fa-envelope-open-text"></i> Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p><i class="fas fa-envelope"></i> Nitroxiftstudios@gmail.com</p>
+                <p>
+                    <i class="fab fa-whatsapp"></i>
+                    <a href="https://wa.me/923351401221" target="_blank" rel="noopener">
+                        Chat with us
+                    </a>
+                </p>
+                <p>
+                    <i class="fab fa-facebook"></i>
+                    <a href="https://www.facebook.com/share/1Gcd1eeYkw/?mibextid=wwXIfr" target="_blank" rel="noopener">
+                        nitroxiftstudios
+                    </a>
+                </p>
+                <p>
+                    <i class="fab fa-instagram"></i>
+                    <a href="https://www.instagram.com/nitroxhift?igsh=dGZhNDI5aTNmbzVz&utm_source=qr" target="_blank" rel="noopener">
+                        nitroxiftstudios
+                    </a>
+                </p>
+                <p><i class="fas fa-map-marker-alt"></i> Islamabad, Pakistan</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom container">
+            <p>&copy; 2022 NitroXhift Studios. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

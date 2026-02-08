@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - GameDev Studios</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0e1a, #141b2d);
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        .header {
+            background: rgba(10, 14, 26, 0.95);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 5px 15px rgba(0, 247, 255, 0.2);
+            border-bottom: 1px solid #00f7ff;
+        }
+        
+        .head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        /* Fixed logo to match main.html exactly */
+        .logo {
+            height: 60px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 100px;
+            width: auto;
+            vertical-align: middle;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 16px;
+            position: relative;
+        }
+        
+        nav a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #00f7ff;
+            transition: width 0.3s;
+        }
+        
+        nav a:hover {
+            color: #00f7ff;
+            text-shadow: 0 0 10px rgba(0, 247, 255, 0.7);
+        }
+        
+        nav a:hover:after {
+            width: 100%;
+        }
+
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            padding: 80px 0;
+            background: linear-gradient(rgba(10, 14, 26, 0.8), rgba(10, 14, 26, 0.9)), 
+                        url('https://images.unsplash.com/photo-1542751110-97427bbecf20?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 40px;
+            border-radius: 0 0 20px 20px;
+            border-bottom: 1px solid #00f7ff;
+        }
+        
+        .page-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #56eaef);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+            animation: glow 2s infinite alternate;
+        }
+        
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            color: #fff;
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 15px;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff3864, #ff5e00);
+            border-radius: 2px;
+            box-shadow: 0 0 10px rgba(255, 56, 100, 0.7);
+        }
+        
+        /* Our Story */
+        .our-story {
+            background: rgba(26, 34, 56, 0.5);
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(0, 247, 255, 0.2);
+        }
+        
+        .our-story p {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #94a3b8;
+        }
+        
+        /* Why Work With Us */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .benefit-card {
+            background: rgba(23, 32, 51, 0.6);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(0, 247, 255, 0.2);
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4), 0 0 50px rgba(31, 164, 230, 0.5), 0 0 80px rgba(63, 148, 245, 0.2);
+        }
+        
+        .benefit-icon {
+            font-size: 40px;
+            color: #ff3864;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 56, 100, 0.5);
+        }
+        
+        .benefit-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #fff;
+            text-shadow: 0 0 5px rgba(255, 56, 100, 0.5);
+        }
+        
+        .benefit-desc {
+            color: #94a3b8;
+            font-size: 16px;
+        }
+        
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .team-member {
+            background: linear-gradient(145deg, #032172, #0e2d7d);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            border: 1px solid rgba(0, 247, 255, 0.2);
+        }
+        
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4), 0 0 50px rgba(31, 164, 230, 0.5), 0 0 80px rgba(63, 148, 245, 0.2);
+        }
+        
+        .member-image {
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+            background: #0a0e1a;
+        }
+        
+        .member-image:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #ff3864, #ff5e00);
+        }
+        
+        .member-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            transition: transform 0.5s;
+        }
+        
+        .team-member:hover .member-image img {
+            transform: scale(1.05);
+        }
+        
+        /* Specific adjustments for team member 1 (Founder) */
+        .team-member:nth-child(1) .member-image img {
+            object-position: center 20%;
+        }
+        
+        /* Specific adjustments for team member 3 (Team Lead) */
+        .team-member:nth-child(3) .member-image img {
+            object-position: center 15%;
+        }
+        
+        .member-info {
+            padding: 20px;
+        }
+        
+        .member-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: #fff;
+            text-shadow: 0 0 5px rgba(255, 56, 100, 0.5);
+        }
+        
+        .member-role {
+            color: #ff3864;
+            font-size: 16px;
+            margin-bottom: 15px;
+            text-shadow: 0 0 5px rgba(255, 56, 100, 0.5);
+        }
+        
+        .member-desc {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            color: #94a3b8;
+            font-size: 18px;
+            transition: color 0.3s, transform 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: #ff3864;
+            text-shadow: 0 0 5px rgba(255, 56, 100, 0.5);
+            transform: translateY(-3px);
+        }
+        
+        .social-links a:hover .fa-whatsapp {
+            color: #25D366;
+            text-shadow: 0 0 10px rgba(37, 211, 102, 0.7);
+        }
+        
+        .social-links a:hover .fa-linkedin {
+            color: #0077B5;
+            text-shadow: 0 0 10px rgba(0, 119, 181, 0.7);
+        }
+        
+        .social-links a:hover .fa-instagram {
+            color: #E4405F;
+            text-shadow: 0 0 10px rgba(228, 64, 95, 0.7);
+        }
+
+        /* Impact Numbers Section */
+        .stats-section {
+            padding: 80px 0;
+            text-align: center;
+            background: linear-gradient(135deg, #1a2238, #141b2d);
+            border-radius: 15px;
+            margin: 40px 0;
+            border: 1px solid rgba(0, 247, 255, 0.2);
+            box-shadow: 0 0 30px rgba(0, 247, 255, 0.1);
+        }
+        
+        .stats-title {
+            font-size: 2.5rem;
+            color: #fff;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+        }
+        
+        .stats-subtitle {
+            font-size: 18px;
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto 50px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(145deg, #032172, #0e2d7d);
+            border-radius: 15px;
+            padding: 40px 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 247, 255, 0.2);
+            height: 200px;
+            width: 360px;
+            
+        }
+        
+        .stat-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(90deg, #ff3864, #ff5e00);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 56, 100, 0.3);
+        }
+        
+        .stat-icon {
+            font-size: 40px;
+            color: #ff3864;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 56, 100, 0.5);
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #ff3864, #ff5e00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .stat-label {
+            font-size: 18px;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+        
+        .description-section {
+            background: rgba(26, 50, 116, 0.5);
+            border-radius: 15px;
+            padding: 40px;
+            margin: 40px 0;
+            text-align: center;
+            border: 1px solid rgba(0, 247, 255, 0.2);
+        }
+        
+        .description-text {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #94a3b8;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .reviews-title {
+            font-size: 2.5rem;
+            color: #fff;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+        }
+        
+        .reviews-subtitle {
+            font-size: 18px;
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto 50px;
+            line-height: 1.6;
+        }
+        
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .review-card {
+            background: linear-gradient(145deg,#032172, #0e2d7d);
+            border-radius: 15px;
+            padding: 30px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 247, 255, 0.2);
+        }
+        
+        .review-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #ff3864, #ff5e00);
+        }
+        
+        .review-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 56, 100, 0.3);
+        }
+        
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .reviewer-info {
+            text-align: left;
+        }
+        
+        .reviewer-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 5px;
+            text-shadow: 0 0 5px rgba(255, 56, 100, 0.5);
+        }
+        
+        .reviewer-location {
+            font-size: 14px;
+            color: #94a3b8;
+            font-style: italic;
+        }
+        
+        .rating {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 56, 100, 0.2);
+            padding: 8px 12px;
+            border-radius: 20px;
+        }
+        
+        .rating-value {
+            font-size: 16px;
+            font-weight: 700;
+            color: #ff3864;
+            margin-right: 5px;
+            text-shadow: 0 0 5px rgba(255, 56, 100, 0.5);
+        }
+        
+        .rating-star {
+            color: #ff3864;
+            font-size: 14px;
+            text-shadow: 0 0 5px rgba(255, 56, 100, 0.5);
+        }
+        
+        .review-content {
+            color: #94a3b8;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 247, 255, 0.5), transparent);
+            margin: 25px 0;
+        }
+        
+        /* Newsletter */
+        .newsletter {
+            padding: 60px 0;
+            background: linear-gradient(135deg, #1a2238, #0a0e1a);
+            text-align: center;
+            border-radius: 15px;
+            margin: 40px 0;
+            border: 1px solid rgba(0, 247, 255, 0.2);
+            box-shadow: 0 0 30px rgba(0, 247, 255, 0.1);
+        }
+        
+        .newsletter h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+        }
+        
+        .newsletter p {
+            color: #94a3b8;
+            margin-bottom: 30px;
+            font-size: 18px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .newsletter-form input {
+            padding: 16px 25px;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 50px;
+            border: 2px solid #00f7ff;
+            background: rgba(10, 14, 26, 0.7);
+            color: #fff;
+            font-size: 16px;
+            box-shadow: 0 0 10px rgba(0, 247, 255, 0.3);
+        }
+        
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: #ff3864;
+            box-shadow: 0 0 15px rgba(255, 56, 100, 0.5);
+        }
+        
+        .newsletter-form input::placeholder {
+            color: #94a3b8;
+        }
+        
+        .newsletter-form button {
+            background: linear-gradient(90deg, #ff3864, #ff5e00);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 56, 100, 0.5);
+        }
+        
+        .newsletter-form button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 56, 100, 0.7), 0 0 20px rgba(255, 56, 100, 0.4);
+        }
+        
+        /* Footer */
+        .footer {
+            background: rgba(10, 14, 26, 0.95);
+            color: #94a3b8;
+            padding: 60px 0 30px;
+            margin-top: 60px;
+            border-top: 1px solid #00f7ff;
+            box-shadow: 0 -5px 15px rgba(0, 247, 255, 0.1);
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-brand h3 {
+            color: #00f7ff;
+            font-size: 28px;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(255, 56, 100, 0.5);
+        }
+        
+        .footer-brand p {
+            line-height: 1.6;
+        }
+        
+        .footer-links h4, 
+        .footer-contact h4 {
+            color: #00f7ff;
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            text-shadow: 0 0 5px rgba(0, 247, 255, 0.5);
+        }
+        
+        .footer-links h4:after, 
+        .footer-contact h4:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, #ff3864, #ff5e00);
+            border-radius: 2px;
+            box-shadow: 0 0 5px rgba(255, 56, 100, 0.7);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a i {
+            width: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        /* Specific icon colors for Quick Links */
+        .footer-links .fa-home {
+            color: #00f7ff;
+            text-shadow: 0 0 5px rgba(0, 247, 255, 0.5);
+        }
+        
+        .footer-links .fa-gamepad {
+            color: #ff3864;
+            text-shadow: 0 0 5px rgba(255, 56, 100, 0.5);
+        }
+        
+        .footer-links .fa-book-open {
+            color: #fbbf24;
+            text-shadow: 0 0 5px rgba(251, 191, 36, 0.5);
+        }
+        
+        .footer-links .fa-info-circle {
+            color: #ff3864;
+            text-shadow: 0 0 5px rgba(139, 92, 246, 0.5);
+        }
+        
+        .footer-links .fa-envelope-open-text {
+            color: #10b981;
+            text-shadow: 0 0 5px rgba(16, 185, 129, 0.5);
+        }
+        
+        .footer-links a:hover {
+            color: #00f7ff;
+            text-shadow: 0 0 5px rgba(0, 247, 255, 0.5);
+            transform: translateX(5px);
+        }
+        
+        .footer-links a:hover i {
+            transform: scale(1.2) rotate(5deg);
+            filter: brightness(1.3);
+        }
+        
+        .footer-contact p {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-contact i {
+            width: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        /* Specific icon colors for contact section */
+        .footer-contact .fa-envelope {
+            color: #ff3864;
+            text-shadow: 0 0 5px rgba(255, 56, 100, 0.5);
+        }
+        
+        .footer-contact .fa-phone {
+            color: #00f7ff;
+            text-shadow: 0 0 5px rgba(0, 247, 255, 0.5);
+        }
+        
+        .footer-contact .fa-facebook {
+            color: #1877f2;
+            text-shadow: 0 0 5px rgba(24, 119, 242, 0.5);
+        }
+        
+        .footer-contact .fa-instagram {
+            color: #e4405f;
+            text-shadow: 0 0 5px rgba(228, 64, 95, 0.5);
+        }
+        
+        .footer-contact .fa-map-marker-alt {
+            color: #ff3864;
+            text-shadow: 0 0 5px rgba(255, 94, 0, 0.5);
+        }
+        
+        .footer-contact a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-weight: 400;
+            transition: all 0.3s ease;
+        }
+
+        .footer-contact a:hover {
+            color: #00f7ff;
+            text-shadow: 0 0 5px rgba(0, 247, 255, 0.3);
+        }
+        
+        .footer-contact p:hover i {
+            transform: scale(1.2);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(0, 247, 255, 0.3);
+            font-size: 16px;
+            color: #64748b;
+        }
+    
+        
+        /* Animation */
+        @keyframes countUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .stat-card, .review-card {
+            animation: countUp 0.6s ease-out forwards;
+        }
+        
+        .stat-card:nth-child(1) { animation-delay: 0.1s; }
+        .stat-card:nth-child(2) { animation-delay: 0.2s; }
+        .stat-card:nth-child(3) { animation-delay: 0.3s; }
+        .review-card:nth-child(1) { animation-delay: 0.1s; }
+        .review-card:nth-child(2) { animation-delay: 0.2s; }
+        .review-card:nth-child(3) { animation-delay: 0.3s; }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .head {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .page-title {
+                font-size: 2.5rem;
+            }
+            
+            .benefits-grid,
+            .team-grid,
+            .stats-grid,
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .our-story {
+                padding: 25px;
+            }
+            
+            .review-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .rating {
+                align-self: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container head">
+            <div class="logo">
+                <img src="logo.png" alt="NitroXhift Studios Logo">
+            </div>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="index.html#games">Games</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="policy.html">Privacy Policy</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="page-header">
+        <div class="container">
+            <h1 class="page-title">About Our Studio</h1>
+            <p class="page-subtitle">
+                Discover our journey, our values, and the passionate team behind every game we create.
+            </p>
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <section class="section">
+            <div class="our-story">
+                <h2 class="section-title">Our Story</h2>
+
+                <p>NitroXhift Studios is a multidisciplinary digital studio dedicated to turning ideas into immersive digital experiences. We specialize in game development, website creation and online programming and technology courses, blending creativity, innovation and education into everything we do.</p>
+
+<p>Founded with a vision to inspire and empower, our team combines artistic vision, technical expertise and innovative thinking. In our game development division, we design and build engaging games. Our web development team crafts dynamic, responsive and visually stunning websites that help ideas and businesses come to life online.</p>
+
+<p>Recognizing the importance of learning in the digital era, we launched our online programming and tech courses, providing aspiring developers with practical, hands-on education in coding, software development and other technology skills. By sharing knowledge, we aim to cultivate the next generation of creators and innovators.</p>
+
+<p>At NitroXhift Studios, we value creativity, collaboration and impact. Every project whether it’s a game, a website or an educational course is thoughtfully crafted to engage, inspire and leave a lasting impression. We are not just building products we are shaping experiences and empowering individuals in the digital world.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Why Work With Us</h2>
+
+            <div class="benefits-grid">
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">🚀</div>
+                    <h3 class="benefit-title">Cutting-Edge Technology</h3>
+                    <p class="benefit-desc">We work with modern engines and industry-leading tools to ensure every project meets professional standards and performs flawlessly across platforms.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">⭐</div>
+                    <h3 class="benefit-title">Proven Track Record</h3>
+                    <p class="benefit-desc">Our portfolio includes successful titles with strong community support, excellent ratings, and recognition across various gaming platforms.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">🔄</div>
+                    <h3 class="benefit-title">Iterative Development</h3>
+                    <p class="benefit-desc">We follow a flexible and feedback-driven workflow, allowing ideas to evolve and ensuring the final product aligns with your creative vision.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">🌍</div>
+                    <h3 class="benefit-title">Global Perspective</h3>
+                    <p class="benefit-desc">With a diverse team, we bring unique insights and creativity that help us design games appealing to audiences worldwide.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">🛡️</div>
+                    <h3 class="benefit-title">Full Transparency</h3>
+                    <p class="benefit-desc">We maintain open communication at every stage, ensuring clarity, accountability and a smooth development process.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">📊</div>
+                    <h3 class="benefit-title">Post-Launch Support</h3>
+                    <p class="benefit-desc">From updates to maintenance, we provide long-term support to keep your game engaging and up to industry standards.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Meet Our Team</h2>
+            <div class="team-grid">
+
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="Co-Founder.jpeg" alt="Syed Muhammad Hunnain Shah">
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">Syed Muhammad Hunnain Shah</h3>
+                        <p class="member-role">Founder and Chief Executive Officer</p>
+                        <div class="social-links">
+                            <a href="https://wa.me/923351401221" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                            <a href="https://www.facebook.com/share/1Gcd1eeYkw/?mibextid=wwXIfr" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+                            <a href="https://www.instagram.com/syedhunnain11?igsh=MXdrdTVhMmtuNTZqcA==" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="Chief Executive.jpeg" alt="Arsalan Hussain Shah">
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">Arsalan Hussain Shah</h3>
+                        <p class="member-role">Co-Founder and Managing Director</p>
+                        <div class="social-links">
+                            <a href="https://wa.me/923351401221" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                            <a href="https://www.facebook.com/share/1Gcd1eeYkw/?mibextid=wwXIfr" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+                            <a href="https://www.instagram.com/nitroxhift?igsh=dGZhNDI5aTNmbzVz&utm_source=qr" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="Lead.jpeg" alt="Malaika Khattak">
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">Malaika Khattak</h3>
+                        <p class="member-role">Team lead</p>
+                        <div class="social-links">
+                            <a href="https://wa.me/923351401221" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                            <a href="https://www.facebook.com/share/1Gcd1eeYkw/?mibextid=wwXIfr" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+                            <a href="https://www.instagram.com/nitroxhift?igsh=dGZhNDI5aTNmbzVz&utm_source=qr" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+               
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="Developer.jpeg" alt="Aliza hashmi">
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">Aliza hashmi</h3>
+                        <p class="member-role">Developer</p>
+                        <div class="social-links">
+                            <a href="https://wa.me/923351401221" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                            <a href="https://www.facebook.com/share/1Gcd1eeYkw/?mibextid=wwXIfr" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+                            <a href="https://www.instagram.com/nitroxhift?igsh=dGZhNDI5aTNmbzVz&utm_source=qr" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="Modeller.jpeg" alt="Abdul Moiz">
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">Abdul Moiz</h3>
+                        <p class="member-role">3d Modeller</p>
+                        <div class="social-links">
+                            <a href="https://wa.me/923351401221" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                            <a href="https://www.facebook.com/share/1Gcd1eeYkw/?mibextid=wwXIfr" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+                            <a href="https://www.instagram.com/nitroxhift?igsh=dGZhNDI5aTNmbzVz&utm_source=qr" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="Manager.jpeg" alt="Syed M Taha Shah">
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">Syed M Taha Shah</h3>
+                        <p class="member-role">Hr manager</p>
+                        <div class="social-links">
+                            <a href="https://wa.me/923351401221" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                            <a href="https://www.facebook.com/share/1Gcd1eeYkw/?mibextid=wwXIfr" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+                            <a href="https://www.instagram.com/nitroxhift?igsh=dGZhNDI5aTNmbzVz&utm_source=qr" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="Designer.jpeg" alt="Umer Sheraz">
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">Umer Sheraz</h3>
+                        <p class="member-role">Graphic designer</p>
+                        <div class="social-links">
+                            <a href="https://wa.me/923351401221" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                            <a href="https://www.facebook.com/share/1Gcd1eeYkw/?mibextid=wwXIfr" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+                            <a href="https://www.instagram.com/nitroxhift?igsh=dGZhNDI5aTNmbzVz&utm_source=qr" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        
+        <section class="stats-section">
+            <h2 class="stats-title">Our Impact in Numbers</h2>
+            <p class="stats-subtitle">A quick look at how far our studio has grown and the community we’ve built along the way.</p>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">90+</div>
+                    <div class="stat-label">Games Developed</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number">5M+</div>
+                    <div class="stat-label">Active Users</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number">15M+</div>
+                    <div class="stat-label">Downloads</div>
+                </div>
+            </div>
+            
+            <div class="description-section">
+                <p class="description-text">
+                    Our contributions to the gaming world continue to grow each year. We take pride in building experiences that bring joy, challenge and creativity to millions of players worldwide.
+                </p>
+            </div>
+        </section>
+
+     
+        <section class="reviews-section">
+            <h2 class="reviews-title">Trusted by Thousands of Happy Players</h2>
+            <p class="reviews-subtitle">Here’s what our amazing community has to say about their gaming experiences with us.</p>
+            
+            <div class="reviews-grid">
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <h3 class="reviewer-name">Ahmed Raza</h3>
+                            <p class="reviewer-location">Lahore, Pakistan</p>
+                        </div>
+                        <div class="rating">
+                            <span class="rating-value">4.5</span>
+                            <span class="rating-star">★</span>
+                        </div>
+                    </div>
+                    <div class="review-content">
+                        <p>Their gameplay quality is exceptional. You can tell every game is crafted with care and creativity.</p>
+                    </div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <h3 class="reviewer-name">Fatima Khan</h3>
+                            <p class="reviewer-location">Karachi, Pakistan</p>
+                        </div>
+                        <div class="rating">
+                            <span class="rating-value">4.5</span>
+                            <span class="rating-star">★</span>
+                        </div>
+                    </div>
+                    <div class="review-content">
+                        <p>Professional, responsive, and incredibly creative. Their visual designs stand out beautifully.</p>
+                    </div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <h3 class="reviewer-name">Ali Murtaza</h3>
+                            <p class="reviewer-location">Islamabad, Pakistan</p>
+                        </div>
+                        <div class="rating">
+                            <span class="rating-value">4.5</span>
+                            <span class="rating-star">★</span>
+                        </div>
+                    </div>
+                    <div class="review-content">
+                        <p>Innovative and reliable. I’ve enjoyed every title they’ve released so far.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+       <section class="newsletter">
+            <h2>Stay Updated</h2>
+            <p>Stay informed with the latest updates on our courses and games, ensuring you’re always ahead in learning and play..</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <h3>NitroXhift Studios</h3>
+                <p>Create Games. Build Technology.
+                 Empowering Young Minds for the Digital Future.</p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#games"><i class="fas fa-gamepad"></i> Games</a></li>
+                    <li><a href="#courses"><i class="fas fa-book-open"></i> Courses</a></li>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> About Us</a></li>
+                    <li><a href="contact.html"><i class="fas fa-envelope-open-text"></i> Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p><i class="fas fa-envelope"></i> Nitroxiftstudios@gmail.com</p>
+                   <i class="fab fa-whatsapp"></i>
+                    <a href="https://wa.me/923351401221" target="_blank" rel="noopener">
+                         Chat with us
+                    </a>
+                </p>
+                <p>
+                    <i class="fab fa-facebook"></i>
+                    <a href="https://www.facebook.com/share/1Gcd1eeYkw/?mibextid=wwXIfr" target="_blank" rel="noopener">
+                        nitroxiftstudios
+                    </a>
+                </p>
+                <p>
+                    <i class="fab fa-instagram"></i>
+                    <a href="https://www.instagram.com/nitroxhift?igsh=dGZhNDI5aTNmbzVz&utm_source=qr" target="_blank" rel="noopener">
+                        nitroxiftstudios
+                    </a>
+                </p>
+                <p><i class="fas fa-map-marker-alt"></i> Islamabad, Pakistan</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom container">
+            <p>&copy; 2022 NitroXhift Studios. All rights reserved.</p>
+        </div>
+    </footer>
+    <script>
+        // Animation for counting up stats
+        document.addEventListener('DOMContentLoaded', function() {
+            const statNumbers = document.querySelectorAll('.stat-number');
+            
+            statNumbers.forEach(stat => {
+                const target = parseInt(stat.textContent);
+                let current = 0;
+                const duration = 2000; // 2 seconds
+                const steps = 50;
+                const increment = target / steps;
+                const stepTime = duration / steps;
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    stat.textContent = Math.round(current) + (stat.textContent.includes('+') ? '+' : '');
+                }, stepTime);
+            });
+        });
+    </script>
+</body>
+</html>

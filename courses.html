@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NitroXhift Studios </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Tahoma', 'Geneva', 'Verdana', 'sans-serif';
+        }
+    
+        body {
+            background: linear-gradient(135deg, #0a0e1a, #141b2d);
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        .header {
+            background: rgba(10, 14, 26, 0.95);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 5px 15px rgba(0, 247, 255, 0.2);
+            border-bottom: 1px solid #00f7ff;
+        }
+        
+        .head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            height: 60px; 
+            display: flex;
+            align-items: center;
+        }
+        .logo img {
+            height: 100px;
+            width: auto;
+            vertical-align: middle;
+       }
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 16px;
+            position: relative;
+        }
+        
+        nav a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #00f7ff;
+            transition: width 0.3s;
+        }
+        
+        nav a:hover {
+            color: #00f7ff;
+            text-shadow: 0 0 10px rgba(0, 247, 255, 0.7);
+        }
+        
+        nav a:hover:after {
+            width: 100%;
+        }
+
+        /* Main Section */
+        .main {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 0;
+        }
+        
+        .para {
+            padding-top: 40px;
+            padding-left: 70px;
+        }
+        
+        .head {
+            font-size: 30px;
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+        }
+        
+        .heading {
+            font-size: 20px;
+            color: #94a3b8;
+            margin: 20px 0;
+        }
+        
+        .cta-button {
+            background: linear-gradient(90deg, #ff3864, #ff5e00);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 56, 100, 0.5);
+            margin-top: 20px;
+        }
+        .cta-button a{
+            text-decoration: none;
+            color: white;
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 56, 100, 0.7), 0 0 20px rgba(255, 56, 100, 0.4);
+        }
+        
+        .img {
+            padding-top: 70px;
+            padding-right: 70px;
+        }
+        
+        #img {
+            max-width: 350px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(0, 247, 255, 0.3);
+        }
+        
+        hr {
+            border: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #00f7ff, transparent);
+            margin: 40px auto;
+            max-width: 1200px;
+        }
+        
+        /* Courses Section */
+        #courses {
+            padding: 60px 0;
+        }
+        
+        #best {
+            text-align: center;
+            font-weight: 800;
+            font-size: 2.5rem;
+            color: #fff;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        #best:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff3864, #ff5e00);
+            border-radius: 2px;
+            box-shadow: 0 0 10px rgba(255, 56, 100, 0.7);
+        }
+        
+        .course-para {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 40px auto 0;
+        }
+        
+        .product {
+            background: linear-gradient(145deg, #032172, #0e2d7d);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 247, 255, 0.2);
+        }
+        
+        .product:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4), 0 0 50px rgba(31, 164, 230, 0.5), 0 0 80px rgba(63, 148, 245, 0.2);
+        }
+        
+        .product-img {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .product:hover .product-img img {
+            transform: scale(1.1);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: linear-gradient(90deg, #ff3864, #ff5e00);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 56, 100, 0.5);
+        }
+        
+        .product-info {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .product-info h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #fff;
+            text-shadow: 0 0 5px rgba(255, 56, 100, 0.5);
+        }
+        
+        .price {
+            font-weight: bold;
+            color: #00f7ff;
+            font-size: 22px;
+            margin-bottom: 15px;
+            display: block;
+            text-shadow: 0 0 5px rgba(0, 247, 255, 0.5);
+        }
+        
+        .rating {
+            color: #f9b820;
+            margin-bottom: 15px;
+        }
+        
+        .add-to-cart {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(90deg, #ff3864, #ff5e00);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 56, 100, 0.5);
+        }
+        
+        .add-to-cart:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 56, 100, 0.7), 0 0 20px rgba(255, 56, 100, 0.4);
+        }
+
+        .newsletter {
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #1a2238, #0a0e1a);
+            text-align: center;
+            border-radius: 15px;
+            margin: 40px auto;
+            border: 1px solid rgba(0, 247, 255, 0.2);
+            box-shadow: 0 0 30px rgba(0, 247, 255, 0.1);
+            max-width: 800px;
+            width: 90%;
+        }
+        
+        .newsletter h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+        }
+        
+        .newsletter p {
+            color: #94a3b8;
+            margin-bottom: 30px;
+            font-size: 18px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+        }
+        
+        .newsletter-form input {
+            padding: 16px 25px;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 50px;
+            border: 2px solid #00f7ff;
+            background: rgba(10, 14, 26, 0.7);
+            color: #fff;
+            font-size: 16px;
+            box-shadow: 0 0 10px rgba(0, 247, 255, 0.3);
+        }
+        
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: #ff3864;
+            box-shadow: 0 0 15px rgba(255, 56, 100, 0.5);
+        }
+        
+        .newsletter-form input::placeholder {
+            color: #94a3b8;
+        }
+        
+        .newsletter-form button {
+            background: linear-gradient(90deg, #ff3864, #ff5e00);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 56, 100, 0.5);
+        }
+        
+        .newsletter-form button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 56, 100, 0.7), 0 0 20px rgba(255, 56, 100, 0.4);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .newsletter {
+                width: 95%;
+                padding: 40px 15px;
+            }
+            
+            .newsletter-form {
+                gap: 10px;
+            }
+            
+            .newsletter-form input,
+            .newsletter-form button {
+                width: 100%;
+                max-width: none;
+            }
+        }
+        
+        /* Footer */
+        
+        .footer {
+            background: rgba(10, 14, 26, 0.95);
+            color: #94a3b8;
+            padding: 60px 0 30px;
+            margin-top: 60px;
+            border-top: 1px solid #00f7ff;
+            box-shadow: 0 -5px 15px rgba(0, 247, 255, 0.1);
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-brand h3 {
+            color: #00f7ff;
+            font-size: 28px;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(255, 56, 100, 0.5);
+        }
+        
+        .footer-brand p {
+            line-height: 1.6;
+        }
+        
+        .footer-links h4, 
+        .footer-contact h4 {
+            color: #00f7ff;
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            text-shadow: 0 0 5px rgba(0, 247, 255, 0.5);
+        }
+        
+        .footer-links h4:after, 
+        .footer-contact h4:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, #ff3864, #ff5e00);
+            border-radius: 2px;
+            box-shadow: 0 0 5px rgba(255, 56, 100, 0.7);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a i {
+            width: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        /* Specific icon colors for Quick Links */
+        .footer-links .fa-home {
+            color: #00f7ff;
+            text-shadow: 0 0 5px rgba(0, 247, 255, 0.5);
+        }
+        
+        .footer-links .fa-gamepad {
+            color: #ff3864;
+            text-shadow: 0 0 5px rgba(255, 56, 100, 0.5);
+        }
+        
+        .footer-links .fa-book-open {
+            color: #fbbf24;
+            text-shadow: 0 0 5px rgba(251, 191, 36, 0.5);
+        }
+        
+        .footer-links .fa-info-circle {
+            color: #ff3864;
+            text-shadow: 0 0 5px rgba(139, 92, 246, 0.5);
+        }
+        
+        .footer-links .fa-envelope-open-text {
+            color: #10b981;
+            text-shadow: 0 0 5px rgba(16, 185, 129, 0.5);
+        }
+        
+        .footer-links a:hover {
+            color: #00f7ff;
+            text-shadow: 0 0 5px rgba(0, 247, 255, 0.5);
+            transform: translateX(5px);
+        }
+        
+        .footer-links a:hover i {
+            transform: scale(1.2) rotate(5deg);
+            filter: brightness(1.3);
+        }
+        
+        .footer-contact p {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-contact i {
+            width: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        /* Specific icon colors for contact section */
+        .footer-contact .fa-envelope {
+            color: #ff3864;
+            text-shadow: 0 0 5px rgba(255, 56, 100, 0.5);
+        }
+        
+        .footer-contact .fa-phone {
+            color: #00f7ff;
+            text-shadow: 0 0 5px rgba(0, 247, 255, 0.5);
+        }
+        
+        .footer-contact .fa-facebook {
+            color: #1877f2;
+            text-shadow: 0 0 5px rgba(24, 119, 242, 0.5);
+        }
+        
+        .footer-contact .fa-instagram {
+            color: #e4405f;
+            text-shadow: 0 0 5px rgba(228, 64, 95, 0.5);
+        }
+        
+        .footer-contact .fa-map-marker-alt {
+            color: #ff3864;
+            text-shadow: 0 0 5px rgba(255, 94, 0, 0.5);
+        }
+        
+        .footer-contact a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-weight: 400;
+            transition: all 0.3s ease;
+        }
+
+        .footer-contact a:hover {
+            color: #00f7ff;
+            text-shadow: 0 0 5px rgba(0, 247, 255, 0.3);
+        }
+        
+        .footer-contact p:hover i {
+            transform: scale(1.2);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(0, 247, 255, 0.3);
+            font-size: 16px;
+            color: #64748b;
+        }
+    
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.8);
+        }
+        
+        .modal-content {
+            background: linear-gradient(145deg, #032172, #0e2d7d);
+            margin: 10% auto;
+            padding: 30px;
+            border: 1px solid #00f7ff;
+            width: 80%;
+            max-width: 600px;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(0, 247, 255, 0.5);
+            position: relative;
+        }
+        
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            position: absolute;
+            top: 15px;
+            right: 25px;
+        }
+        
+        .close:hover,
+        .close:focus {
+            color: #ff3864;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+        .modal-title {
+            color: #00f7ff;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+        }
+        
+        .enroll-button {
+            background: linear-gradient(90deg, #ff3864, #ff5e00);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 56, 100, 0.5);
+            margin-top: 20px;
+        }
+        
+        .enroll-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 56, 100, 0.7), 0 0 20px rgba(255, 56, 100, 0.4);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .head {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .main {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 20px;
+            }
+            
+            .para {
+                padding: 20px;
+            }
+            
+            .img {
+                padding: 20px;
+            }
+            
+            .products {
+                grid-template-columns: 1fr;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container head">
+            <div class="logo">
+                <img src="logo.png" alt="NitroXhift Studios Logo">
+            </div>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="#courses">Courses</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="policy.html">Privacy Policy</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home">
+        <div class="main">
+            <div class="para">
+                <p class="head">Master the Art of</p>
+                <p class="head">Game Development</p>
+                <p class="head">with NitroXhift Studios</p>
+                <p class="heading">Gain real-world skills through interactive learning and expert guidance.</p>
+                <button class="cta-button"><a href="#courses">Explore Courses</a></button>
+            </div>
+            <div class="img">
+                <img src="demo.jpeg" alt="Game development student" id="img">
+            </div>
+        </div>
+    </section>
+
+    <hr>
+
+    <section id="courses">
+        <h1 id="best">Choose The Best Course</h1>
+        <p class="course-para">Discover courses designed to build your skills step-by-step.</p>
+        <p class="course-para">Learn confidently with structured online classes and expert instructors.</p>
+         
+        <!-- ROW 1 -->
+        <div class="products">
+            <div class="product">
+                <div class="product-img">
+                    <img src="scratch.jpeg" alt="Scratch Coding">
+                    <span class="product-badge">Top Picks</span>
+                </div>
+                <div class="product-info">
+                    <h3>Scratch Coding</h3>
+                    <p class="course-details">A beginner-friendly course using drag-and-drop coding to teach programming basics.</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <button class="add-to-cart" onclick="showCourseDetails('Scratch Coding')">Details</button>
+                </div>
+            </div>
+
+            <div class="product">
+                <div class="product-img">
+                    <img src="python.jpeg" alt="Python Development AI">
+                    <span class="product-badge">Top Picks</span>
+                </div>
+                <div class="product-info">
+                    <h3>Python Programming AI</h3>
+                    <p class="course-details">Learn Python basics ste by step from operators to functions while exploring logic and animations.</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <button class="add-to-cart" onclick="showCourseDetails('Python Game Development')">Details</button>
+                </div>
+            </div>
+            
+            <div class="product">
+                <div class="product-img">
+                    <img src="web development.jpeg" alt="Web Development">
+                    <span class="product-badge">Top Picks</span>
+                </div>
+                <div class="product-info">
+                    <h3>Web Development</h3>
+                    <p class="course-details">Get hands-on with HTML,CSS and JavaScript to build interactive websites.</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <button class="add-to-cart" onclick="showCourseDetails('Game Web Development')">Details</button>
+                </div>
+            </div>
+        </div>
+
+        <br><br>
+
+        <!-- ROW 2 -->
+        <div class="products">
+            <div class="product">
+                <div class="product-img">
+                    <img src="graphic des.jpeg" alt="Graphic Designing">
+                </div>
+                <div class="product-info">
+                    <h3>Graphic Design</h3>
+                    <p class="course-details">Learn character design, UI layouts, and visuals used in modern games.</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <button class="add-to-cart" onclick="showCourseDetails('Game Graphic Design')">Details</button>
+                </div>
+            </div>
+
+            <div class="product">
+                <div class="product-img">
+                    <img src="commingsoon.webp" alt="Coming Soon">
+                </div>
+                <div class="product-info">
+                    <h3>Coming Soon</h3>
+                    <p class="course-details">A new course is launching soon. Stay updated for announcements!</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    </div>
+                    <button class="add-to-cart" onclick="showCourseDetails('Coming Soon 1')">Details</button>
+                </div>
+            </div>
+            
+            <div class="product">
+                <div class="product-img">
+                    <img src="commingsoon.webp" alt="Coming Soon">
+                </div>
+                <div class="product-info">
+                    <h3>Coming Soon</h3>
+                    <p class="course-details">A fresh new learning experience is on the way. Stay tuned!</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    </div>
+                    <button class="add-to-cart" onclick="showCourseDetails('Coming Soon 2')">Details</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <br><br>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter container">
+        <h2>Stay Updated</h2>
+        <p>Stay informed with the latest updates on our courses and games, ensuring you’re always ahead in learning and play.</p>
+        <form class="newsletter-form">
+            <input type="email" placeholder="Enter your email" required>
+            <button type="submit">Subscribe</button>
+        </form>
+    </section>
+
+    <!-- FOOTER -->
+     <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <h3>NitroXhift Studios</h3>
+                <p>Create Games. Build Technology.
+                 Empowering Young Minds for the Digital Future.</p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#games"><i class="fas fa-gamepad"></i> Games</a></li>
+                    <li><a href="#courses"><i class="fas fa-book-open"></i> Courses</a></li>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> About Us</a></li>
+                    <li><a href="contact.html"><i class="fas fa-envelope-open-text"></i> Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p><i class="fas fa-envelope"></i> Nitroxiftstudios@gmail.com</p>
+                   <i class="fab fa-whatsapp"></i>
+                    <a href="https://wa.me/923351401221" target="_blank" rel="noopener">
+                        Chat with us
+                    </a>
+                </p>
+                <p>
+                    <i class="fab fa-facebook"></i>
+                    <a href="https://www.facebook.com/share/1Gcd1eeYkw/?mibextid=wwXIfr" target="_blank" rel="noopener">
+                        nitroxiftstudios
+                    </a>
+                </p>
+                <p>
+                    <i class="fab fa-instagram"></i>
+                    <a href="https://www.instagram.com/nitroxhift?igsh=dGZhNDI5aTNmbzVz&utm_source=qr" target="_blank" rel="noopener">
+                        nitroxiftstudios
+                    </a>
+                </p>
+                <p><i class="fas fa-map-marker-alt"></i> Islamabad, Pakistan</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom container">
+            <p>&copy; 2022 NitroXhift Studios. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- MODAL -->
+    <div id="course-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 class="modal-title" id="modal-title">Course Title</h2>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+    <script>
+    const modal = document.getElementById("course-modal");
+    const span = document.getElementsByClassName("close")[0];
+
+    const courseDescriptions = {
+        "Scratch Coding": "A beginner-friendly course using drag-and-drop coding to teach programming basics.",
+        "Python Game Development": "Learn to build real games using Python and core programming concepts.",
+        "Game Web Development": "Create interactive game-related websites using HTML, CSS, and JavaScript.",
+        "Game Graphic Design": "Explore character design, UI, and game art fundamentals.",
+        "Coming Soon 1": "A new course is launching soon. More details will be revealed shortly.",
+        "Coming Soon 2": "Exciting new course content is coming soon. Stay tuned!"
+    };
+
+    const courseImages = {
+        "Scratch Coding": "scratch.jpeg",
+        "Python Game Development": "python.jpeg",
+        "Game Web Development": "web development.jpeg",
+        "Game Graphic Design": "graphic des.jpeg",
+        "Coming Soon 1": "commingsoon.webp",
+        "Coming Soon 2": "commingsoon.webp"
+    };
+
+    function showCourseDetails(courseName) {
+        document.getElementById("modal-title").textContent = courseName;
+
+        const isComingSoon = courseName.includes("Coming Soon");
+
+        let modalContent = `
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <img src="${courseImages[courseName]}" alt="${courseName}"
+                style="max-width: 300px; border-radius: 10px; margin-bottom: 20px; border: 1px solid rgba(0, 247, 255, 0.3);">
+
+                <p style="text-align: center; margin-bottom: 15px;">
+                    ${courseDescriptions[courseName]}
+                </p>
+        `;
+
+        if (!isComingSoon) {
+            modalContent += `
+                <p><strong>Duration:</strong> 4 months</p>
+                <p><strong>Schedule:</strong> 2 classes per week</p>
+                <p><strong>Class Time:</strong> 1 credit hour per class</p>
+                <p><strong>Format:</strong> Fully online — classes will be conducted via Zoom</p>
+                <button class="enroll-button" onclick="openWhatsApp()">Enroll Now</button>
+            `;
+        }
+
+        modalContent += `</div>`;
+        document.getElementById("modal-body").innerHTML = modalContent;
+
+        modal.style.display = "block";
+    }
+
+    // OPEN WHATSAPP WITHOUT MESSAGE
+    function openWhatsApp() {
+        const number = "+923351401221";
+        window.open(`https://wa.me/${number}`, "_blank");
+    }
+
+    span.onclick = () => modal.style.display = "none";
+
+    window.onclick = (e) => { 
+        if (e.target == modal) modal.style.display = "none"; 
+    };
+
+    // SMOOTH SCROLLING
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+</script>
+
+</body>
+</html>
